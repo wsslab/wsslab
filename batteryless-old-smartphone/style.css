@@ -481,12 +481,18 @@ h3 {
   margin: 0 auto 12px;
 }
 
+@media (min-width: 1100px) {
+  .phone-disposal-scene {
+    width: min(100%, 520px);
+  }
+}
+
 .wastebasket-crop {
   position: absolute;
   bottom: 0;
   left: 20%;
   width: 60%;
-  aspect-ratio: 2;
+  height: 60%;
   overflow: hidden;
 }
 
@@ -495,12 +501,23 @@ h3 {
   height: auto;
 }
 
+.phone-drop-window {
+  --drop-window-height: 61;
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--drop-window-height) * 1%);
+  overflow: hidden;
+  contain: paint;
+}
+
 .falling-phones {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-  /* Below the back rim, keep phones inside the mouth of the bin. */
-  clip-path: polygon(0 0, 100% 0, 100% 48%, 74% 48%, 72% 55%, 61% 59%, 43% 61%, 29% 57%, 26% 48%, 0 48%);
+  inset: 0 0 auto;
+  /* Preserve the full scene coordinates inside the shorter clipping window. */
+  height: calc(10000% / var(--drop-window-height));
+  --bin-mouth: polygon(0 0, 100% 0, 100% 48%, 74% 48%, 72% 55%, 61% 59%, 43% 61%, 29% 57%, 26% 48%, 0 48%);
+  -webkit-clip-path: var(--bin-mouth);
+  clip-path: var(--bin-mouth);
 }
 
 .falling-phones span {
@@ -531,19 +548,19 @@ h3 {
     transform: translate(-50%, -50%) rotate(var(--tilt));
     animation-timing-function: ease-out;
   }
-  5%, 29% { opacity: 1; }
+  5%, 20% { opacity: 1; }
   16% {
     top: 18%;
     left: var(--end);
     transform: translate(-50%, -50%) rotate(8deg);
     animation-timing-function: ease-in;
   }
-  29%, 100% {
-    top: 86%;
+  23%, 100% {
+    top: 45%;
+    opacity: 0;
     left: var(--end);
     transform: translate(-50%, -50%) rotate(8deg);
   }
-  30%, 100% { opacity: 0; }
 }
 
 .phone-disposal figcaption {
@@ -624,7 +641,7 @@ h3 {
 
 .story-copy h3 {
   margin: 0 0 8px;
-  font-size: 20px;
+  font-size: clamp(24px, 2.5vw, 34px);
   font-weight: 650;
   letter-spacing: -0.02em;
 }
@@ -846,6 +863,30 @@ h3 {
   min-width: 0;
 }
 
+#prototypes-title {
+  text-decoration: underline var(--blue) 3px;
+  text-underline-offset: 6px;
+}
+
+.prototype-photo-frame {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .prototype-photo img,
+  .hardware-photo {
+    transition: transform 220ms ease-out;
+  }
+
+  .prototype-photo-frame:hover img {
+    transform: scale(1.05);
+  }
+
+  .hardware-component:hover .hardware-photo {
+    transform: scale(1.04);
+  }
+}
+
 .prototype-photo img {
   width: 100%;
   height: auto;
@@ -881,7 +922,7 @@ h3 {
 
 .hardware-explorer h3 {
   margin: 0;
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(30px, 4vw, 48px);
 }
 
 .hardware-scroll {
@@ -1108,6 +1149,81 @@ h3 {
   max-width: none;
   height: auto;
   margin-inline: auto;
+}
+
+.solar-figure-frame {
+  position: relative;
+  min-width: 860px;
+}
+
+.solar-figure-reveal {
+  --solar-progress: 100%;
+  position: absolute;
+  /* Align the mask with the shared plot area in the original figure. */
+  inset: 3.6% 1.5% 16.3% 15.4%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #solar-chart.is-revealing .solar-figure-reveal {
+    overflow: hidden;
+  }
+
+  #solar-chart.is-revealing .solar-figure-reveal::before {
+    position: absolute;
+    inset: 0;
+    border-left: 2px solid var(--blue);
+    background-color: rgb(255 255 255 / 88%);
+    animation: reveal-solar-figure 4.5s linear forwards;
+    content: "";
+  }
+}
+
+.solar-figure-mask {
+  position: absolute;
+  inset: 0 0 0 var(--solar-progress);
+  background-color: rgb(255 255 255 / 88%);
+}
+
+.solar-figure-cursor {
+  position: absolute;
+  inset-block: 0;
+  left: var(--solar-progress);
+  width: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.solar-figure-cursor::before,
+.solar-figure-cursor::after {
+  position: absolute;
+  left: 50%;
+  background-color: currentColor;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.solar-figure-cursor::before {
+  inset-block: 0;
+  width: 2px;
+}
+
+.solar-figure-cursor::after {
+  top: calc(50% - 14px);
+  width: 10px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+@keyframes reveal-solar-figure {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
 }
 
 .boot-performance-caption {

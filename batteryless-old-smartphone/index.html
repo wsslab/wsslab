@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#F4F6F3">
   <title>PhoneKintsugi | WSSL</title>
   <link rel="icon" href="assets/logo-wssl.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=github-project-link">
+  <link rel="stylesheet" href="style.css?v=larger-hardware-heading">
   <link rel="preload" as="image" href="assets/tree-node-3.png" fetchpriority="high" media="(min-width: 1001px)">
   <link rel="preload" as="image" href="assets/node-tree-new.png" fetchpriority="high" media="(max-width: 1000px)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,16 +83,18 @@
               <div class="wastebasket-crop">
                 <img src="assets/optimized/black-wastebasket.jpg" width="720" height="720" alt="" decoding="async">
               </div>
-              <div class="falling-phones">
-                <span style="--delay: 0s; --start: 18%; --end: 47%; --tilt: -48deg"></span>
-                <span style="--delay: .6s; --start: 80%; --end: 53%; --tilt: 46deg"></span>
-                <span style="--delay: 1.2s; --start: 34%; --end: 50%; --tilt: -25deg"></span>
-                <span style="--delay: 1.8s; --start: 65%; --end: 49%; --tilt: 33deg"></span>
-                <span style="--delay: 2.4s; --start: 13%; --end: 46%; --tilt: -58deg"></span>
-                <span style="--delay: 3s; --start: 87%; --end: 52%; --tilt: 62deg"></span>
-                <span style="--delay: 3.6s; --start: 47%; --end: 51%; --tilt: -12deg"></span>
-                <span style="--delay: 4.2s; --start: 73%; --end: 54%; --tilt: 40deg"></span>
-                <span style="--delay: 4.8s; --start: 25%; --end: 48%; --tilt: -39deg"></span>
+              <div class="phone-drop-window">
+                <div class="falling-phones">
+                  <span style="--delay: 0s; --start: 18%; --end: 47%; --tilt: -48deg"></span>
+                  <span style="--delay: .6s; --start: 80%; --end: 53%; --tilt: 46deg"></span>
+                  <span style="--delay: 1.2s; --start: 34%; --end: 50%; --tilt: -25deg"></span>
+                  <span style="--delay: 1.8s; --start: 65%; --end: 49%; --tilt: 33deg"></span>
+                  <span style="--delay: 2.4s; --start: 13%; --end: 46%; --tilt: -58deg"></span>
+                  <span style="--delay: 3s; --start: 87%; --end: 52%; --tilt: 62deg"></span>
+                  <span style="--delay: 3.6s; --start: 47%; --end: 51%; --tilt: -12deg"></span>
+                  <span style="--delay: 4.2s; --start: 73%; --end: 54%; --tilt: 40deg"></span>
+                  <span style="--delay: 4.8s; --start: 25%; --end: 48%; --tilt: -39deg"></span>
+                </div>
               </div>
             </div>
             <figcaption>
@@ -194,25 +196,29 @@
       </div>
       <div class="prototype-photo-pair">
         <figure class="prototype-photo">
-          <img
-            src="assets/optimized/prototype-v2.jpg"
-            width="1600"
-            height="1067"
-            alt="Solar-powered smartphone prototype with an A-shaped panel roof and phone mounted below."
-            loading="lazy"
-            decoding="async"
-          >
+          <div class="prototype-photo-frame">
+            <img
+              src="assets/optimized/prototype-v2.jpg"
+              width="1600"
+              height="1067"
+              alt="Solar-powered smartphone prototype with an A-shaped panel roof and phone mounted below."
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
           <figcaption>Version 01</figcaption>
         </figure>
         <figure class="prototype-photo">
-          <img
-            src="assets/node_tree.jpg"
-            width="1800"
-            height="1753"
-            alt="Version 2 prototype mounted on a tree, with a solar panel above the phone and electronics."
-            loading="lazy"
-            decoding="async"
-          >
+          <div class="prototype-photo-frame">
+            <img
+              src="assets/node_tree.jpg"
+              width="1800"
+              height="1753"
+              alt="Version 2 prototype mounted on a tree, with a solar panel above the phone and electronics."
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
           <figcaption>Version 02</figcaption>
         </figure>
       </div>
@@ -366,8 +372,14 @@
             </div>
             <figure class="research-figure">
               <p class="chart-scroll-hint">Swipe sideways to see the full chart.</p>
-              <div class="boot-performance-image" tabindex="0" role="group" aria-label="Scrollable Galaxy S5 solar chart">
-                <img src="assets/research-figures/galaxy-s5-solar.png" width="1195" height="700" loading="lazy" decoding="async" alt="Three plots show solar-panel voltage, power above idle, and energy per wake during a six-hour Galaxy S5 experiment. Photo wakes recur every 301 seconds, with a median of 4.9 joules above idle per wake.">
+              <div class="boot-performance-image" tabindex="0" role="group" aria-label="Scrollable Galaxy S5 solar chart" id="solar-chart">
+                <div class="solar-figure-frame">
+                  <img src="assets/research-figures/galaxy-s5-solar.png" width="1195" height="700" loading="lazy" decoding="async" alt="Three plots show solar-panel voltage, power above idle, and energy per wake during a six-hour Galaxy S5 experiment. Photo wakes recur every 301 seconds, with a median of 4.9 joules above idle per wake.">
+                  <div class="solar-figure-reveal">
+                    <div class="solar-figure-mask" aria-hidden="true"></div>
+                    <button class="solar-figure-cursor" type="button" role="slider" aria-label="Reveal solar chart" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" hidden></button>
+                  </div>
+                </div>
               </div>
               <figcaption>Six-hour Galaxy S5 solar run. The shaded interval marks startup. Each recurring power spike marks a wake to take a photo. <a href="assets/research-figures/galaxy-s5-solar.png">Open full-size chart</a></figcaption>
             </figure>
@@ -560,6 +572,7 @@
       const conceptFigure = document.querySelector(".research-figure--concept");
       const ideaTitle = document.querySelector("#idea-title");
       const phoneDisposal = document.querySelector(".phone-disposal-scene");
+      const solarChart = document.querySelector("#solar-chart");
       const menuButton = document.querySelector(".menu-toggle");
       const navigation = document.querySelector("#primary-navigation");
 
@@ -590,7 +603,7 @@
         const observer = new IntersectionObserver((entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
-            if (entry.target === phoneDisposal && entry.intersectionRatio < 0.35) continue;
+            if ((entry.target === phoneDisposal || entry.target === solarChart) && entry.intersectionRatio < 0.35) continue;
             if (!reduceMotion.matches) {
               if (entry.target === conceptFigure) {
                 entry.target.closest(".story-section").classList.add("is-revealing-concept");
@@ -604,6 +617,73 @@
         if (ideaTitle) observer.observe(ideaTitle);
         if (phoneDisposal) observer.observe(phoneDisposal);
         if (conceptFigure) observer.observe(conceptFigure);
+        if (solarChart) {
+          const figureImage = solarChart.querySelector("img");
+          if (figureImage.complete && figureImage.naturalWidth) {
+            observer.observe(solarChart);
+          } else {
+            figureImage.addEventListener("load", () => observer.observe(solarChart), { once: true });
+          }
+        }
+      }
+
+      if (solarChart) {
+        const plot = solarChart.querySelector(".solar-figure-reveal");
+        const cursor = solarChart.querySelector(".solar-figure-cursor");
+        let progress = 100;
+        let drag = null;
+
+        const enableCursor = () => {
+          solarChart.classList.remove("is-revealing");
+          cursor.hidden = false;
+        };
+
+        const reveal = (value) => {
+          progress = Math.max(0, Math.min(100, value));
+          plot.style.setProperty("--solar-progress", progress + "%");
+          cursor.setAttribute("aria-valuenow", String(Math.round(progress)));
+        };
+
+        const updateDrag = () => {
+          const chart = solarChart.getBoundingClientRect();
+          const x = Math.max(chart.left, Math.min(chart.right, drag.x));
+          if (x < chart.left + 24) solarChart.scrollLeft -= 5;
+          if (x > chart.right - 24) solarChart.scrollLeft += 5;
+          const bounds = plot.getBoundingClientRect();
+          reveal((x - drag.offset - bounds.left) / bounds.width * 100);
+          drag.frame = window.requestAnimationFrame(updateDrag);
+        };
+
+        solarChart.addEventListener("animationend", (event) => {
+          if (event.animationName === "reveal-solar-figure") enableCursor();
+        });
+        if (reduceMotion.matches || !("IntersectionObserver" in window)) enableCursor();
+        reduceMotion.addEventListener?.("change", (event) => {
+          if (event.matches) enableCursor();
+        });
+
+        cursor.addEventListener("pointerdown", (event) => {
+          if (drag || event.button !== 0) return;
+          const bounds = cursor.getBoundingClientRect();
+          cursor.setPointerCapture(event.pointerId);
+          drag = { id: event.pointerId, x: event.clientX, offset: event.clientX - (bounds.left + bounds.width / 2) };
+          updateDrag();
+        });
+        cursor.addEventListener("pointermove", (event) => {
+          if (drag?.id === event.pointerId) drag.x = event.clientX;
+        });
+        cursor.addEventListener("lostpointercapture", (event) => {
+          if (drag?.id !== event.pointerId) return;
+          window.cancelAnimationFrame(drag.frame);
+          drag = null;
+        });
+        cursor.addEventListener("keydown", (event) => {
+          const positions = { ArrowLeft: progress - 2, ArrowRight: progress + 2, Home: 0, End: 100 };
+          if (!Object.hasOwn(positions, event.key)) return;
+          event.preventDefault();
+          reveal(positions[event.key]);
+          cursor.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+        });
       }
 
       const hardware = document.querySelector(".hardware-explorer");
